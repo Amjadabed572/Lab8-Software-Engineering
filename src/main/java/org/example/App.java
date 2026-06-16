@@ -21,6 +21,14 @@ public class App {
 
             SeedData.populate(session);
 
+            // Flush pending writes and clear the first-level cache so that
+            // the subsequent read queries reload entities fresh from the DB.
+            // This ensures inverse relations (e.g. Lecturer.courses) are
+            // populated from the actual foreign keys, not the in-memory
+            // objects created during seeding.
+            session.flush();
+            session.clear();
+
             Printer.printAllCourses(session);
             Printer.printAllStudents(session);
             Printer.printClassesPerCourse(session);
